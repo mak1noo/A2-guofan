@@ -1,0 +1,7 @@
+﻿out/
+bin/
+*.class
+park-demo-*/
+park-data.txt
+bad-park-data.txt
+missing-park-data.txt

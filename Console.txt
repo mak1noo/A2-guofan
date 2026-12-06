@@ -1,0 +1,433 @@
+
+[Part 1] People
+[People] Staff(id=001, name=Ellis Morgan, age=32, position=Operator) | Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[People] Before sorting [Visitor(id=102, name=Sam Lee, age=31, ticket=DAY), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)]
+[People] By age [Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Check] PASS youngest first
+[Check] PASS matching visitor IDs have equal hashes
+[Check] PASS staff and visitor IDs are separate
+[Check] PASS equal ages use name before ID
+[Check] PASS equal ages and names use ID
+[Validation] ID must contain digits only: A1
+[Validation] Age must be at least 0
+
+[Part 2] Attractions and inspections
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Harbour Wheel] Removing operator: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Harbour Wheel] Inspection started. CLOSED to use.
+[Ellis Morgan] Harbour Wheel open during check: false
+[Harbour Wheel] Inspection recorded: PASS. OPEN to use.
+[Ellis Morgan] Harbour Wheel open after check: true, outcome=PASS
+[East facilities] Inspection started. CLOSED to use.
+[Ellis Morgan] East facilities open during check: false
+[East facilities] Inspection recorded: CLEANED. OPEN to use.
+[Ellis Morgan] East facilities open after check: true, outcome=CLEANED
+[Check] PASS both inspections completed
+
+[Part 3] Waiting line
+[Harbour Wheel] Line is empty.
+[Check] PASS empty removal
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Check] PASS first arrival leaves first
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+
+[Part 4] Visit history
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] History (service order) [Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)]
+[Tide Theatre] History contains Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON) = true
+[Check] PASS equal ID found
+[Tide Theatre] History contains Visitor(id=104, name=Rory West, age=17, ticket=DAY) = false
+[Check] PASS absent ID
+[Tide Theatre] Served seats=3
+[Check] PASS three seats
+[Tide Theatre] History (age, name, ID) [Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Tide Theatre] History (name, ticket) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)]
+[Tide Theatre] History (service order) [Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)]
+
+[Part 5] Operating cycles
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Cycles=0
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) []
+[Harbour Wheel] Cycle refused: no operator
+[Check] PASS Harbour Wheel cycle success=false
+[Check] PASS Harbour Wheel transferred 0 seats in FIFO order
+[Check] PASS Harbour Wheel completed cycles
+[Harbour Wheel] Cycles=0
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) []
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Harbour Wheel] Inspection started. CLOSED to use.
+[Harbour Wheel] Cycles=0
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) []
+[Harbour Wheel] Cycle refused: closed for inspection
+[Check] PASS Harbour Wheel cycle success=false
+[Check] PASS Harbour Wheel transferred 0 seats in FIFO order
+[Check] PASS Harbour Wheel completed cycles
+[Harbour Wheel] Cycles=0
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) []
+[Harbour Wheel] Inspection recorded: PASS. OPEN to use.
+[Harbour Wheel] Cycles=0
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) []
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Completed cycle 1, seats=2
+[Check] PASS Harbour Wheel cycle success=true
+[Check] PASS Harbour Wheel transferred 2 seats in FIFO order
+[Check] PASS Harbour Wheel completed cycles
+[Harbour Wheel] Cycles=1
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)]
+[Harbour Wheel] Cycles=1
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)]
+[Harbour Wheel] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Completed cycle 2, seats=1
+[Check] PASS Harbour Wheel cycle success=true
+[Check] PASS Harbour Wheel transferred 1 seats in FIFO order
+[Check] PASS Harbour Wheel completed cycles
+[Harbour Wheel] Cycles=2
+[Harbour Wheel] Waiting (FIFO) []
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] Cycles=2
+[Harbour Wheel] Waiting (FIFO) []
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Harbour Wheel] Cycle refused: empty queue
+[Check] PASS Harbour Wheel cycle success=false
+[Check] PASS Harbour Wheel transferred 0 seats in FIFO order
+[Check] PASS Harbour Wheel completed cycles
+[Harbour Wheel] Cycles=2
+[Harbour Wheel] Waiting (FIFO) []
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Tide Theatre] Cycles=0
+[Tide Theatre] Waiting (FIFO) []
+[Tide Theatre] History (service order) []
+[Tide Theatre] Cycle refused: no operator
+[Check] PASS Tide Theatre cycle success=false
+[Check] PASS Tide Theatre transferred 0 seats in FIFO order
+[Check] PASS Tide Theatre completed cycles
+[Tide Theatre] Cycles=0
+[Tide Theatre] Waiting (FIFO) []
+[Tide Theatre] History (service order) []
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Cycles=0
+[Tide Theatre] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Tide Theatre] History (service order) []
+[Tide Theatre] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Completed cycle 1, seats=3
+[Check] PASS Tide Theatre cycle success=true
+[Check] PASS Tide Theatre transferred 3 seats in FIFO order
+[Check] PASS Tide Theatre completed cycles
+[Tide Theatre] Cycles=1
+[Tide Theatre] Waiting (FIFO) []
+[Tide Theatre] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Tide Theatre] Cycles=1
+[Tide Theatre] Waiting (FIFO) []
+[Tide Theatre] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Tide Theatre] Completed cycle 2, seats=0
+[Check] PASS Tide Theatre cycle success=true
+[Check] PASS Tide Theatre transferred 0 seats in FIFO order
+[Check] PASS Tide Theatre completed cycles
+[Tide Theatre] Cycles=2
+[Tide Theatre] Waiting (FIFO) []
+[Tide Theatre] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Check] PASS ride and show each completed two cycles
+
+[Part 6] Park registry
+[Tally] +0 seats, total=0
+[Park] Registered 010 Harbour Wheel
+[Tally] +0 seats, total=0
+[Park] Registered 020 Tide Theatre
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=1
+[Harbour Wheel] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=2
+[Harbour Wheel] Completed cycle 1, seats=2
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=3
+[Tide Theatre] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=4
+[Tide Theatre] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=5
+[Tide Theatre] Completed cycle 1, seats=3
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=6
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=7
+[Harbour Wheel] Completed cycle 2, seats=2
+[Park] Lookup 999: missing
+[Check] PASS lookup miss
+[Park] Registration refused: missing, duplicate or already registered attraction.
+[Check] PASS duplicate key refused
+[Harbour Wheel] Served seats=4
+[Tide Theatre] Served seats=3
+[Park] Distinct visitors=3, total seats=7
+[Check] PASS seven seats across three identities
+
+[Part 7] Backup and restore
+[Backup demo] Created park-demo-1
+[Tally] +0 seats, total=0
+[Park] Registered 010 Harbour Wheel
+[Tally] +0 seats, total=0
+[Park] Registered 020 Tide Theatre
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=1
+[Harbour Wheel] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=2
+[Harbour Wheel] Completed cycle 1, seats=2
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=3
+[Tide Theatre] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=4
+[Tide Theatre] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=5
+[Tide Theatre] Completed cycle 1, seats=3
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Inspection started. CLOSED to use.
+[Ellis Morgan] Harbour Wheel open during check: false
+[Harbour Wheel] Inspection recorded: PASS. OPEN to use.
+[Ellis Morgan] Harbour Wheel open after check: true, outcome=PASS
+[Harbour Wheel] Inspection started. CLOSED to use.
+[Backup] Saved 12 records to park-demo-1/park.tsv
+[Check] PASS snapshot saved
+[Tally] +0 seats, total=0
+[Park] Registered 010 Harbour Wheel
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=1
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=2
+[Tally] +0 seats, total=2
+[Park] Registered 020 Tide Theatre
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=3
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=4
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=5
+[Restore] Complete restore: accepted=12, skipped=0, file=park-demo-1/park.tsv
+[Check] PASS clean restore
+[Check] PASS fresh park and attraction count
+[Park] Lookup 010: Harbour Wheel
+[Check] PASS Harbour Wheel configuration
+[Check] PASS operator Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=102, name=Sam Lee, age=31, ticket=DAY), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)]
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)]
+[Check] PASS FIFO details and count=2
+[Harbour Wheel] Served seats=2
+[Check] PASS history details and count=2
+[Check] PASS inspection availability and outcome
+[Park] Lookup 020: Tide Theatre
+[Check] PASS Tide Theatre configuration
+[Check] PASS operator Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Tide Theatre] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)]
+[Tide Theatre] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Check] PASS FIFO details and count=1
+[Tide Theatre] Served seats=3
+[Check] PASS history details and count=3
+[Check] PASS restored served total
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Cycle refused: closed for inspection
+[Check] PASS restored closure enforced
+[Harbour Wheel] Inspection recorded: PASS. OPEN to use.
+[Harbour Wheel] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=6
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=7
+[Harbour Wheel] Completed cycle 2, seats=2
+[Check] PASS restored park operates
+[Restore] Cannot open park-demo-1/missing.tsv: missing file
+[Check] PASS missing file handled
+[Restore] Cannot open park-demo-1: not a regular file
+[Check] PASS directory handled
+[Backup demo] Created damaged copy park-demo-1/damaged.tsv
+[Tally] +0 seats, total=0
+[Park] Registered 010 Harbour Wheel
+[Park] Lookup 010: Harbour Wheel
+[Restore] Skipped line 2: For input string: "wrong"
+[Park] Lookup 999: missing
+[Restore] Skipped line 3: Unknown attraction 999
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=1
+[Park] Lookup 010: Harbour Wheel
+[Harbour Wheel] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=2
+[Tally] +0 seats, total=2
+[Park] Registered 020 Tide Theatre
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=3
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=4
+[Park] Lookup 020: Tide Theatre
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=5
+[Restore] Partial restore: accepted=12, skipped=2, file=park-demo-1/damaged.tsv
+[Check] PASS two damaged rows skipped
+[Check] PASS physical row numbers and both reasons retained
+[Check] PASS fresh park and attraction count
+[Park] Lookup 010: Harbour Wheel
+[Check] PASS Harbour Wheel configuration
+[Check] PASS operator Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Harbour Wheel] Waiting (FIFO) [Visitor(id=102, name=Sam Lee, age=31, ticket=DAY), Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)]
+[Harbour Wheel] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)]
+[Check] PASS FIFO details and count=2
+[Harbour Wheel] Served seats=2
+[Check] PASS history details and count=2
+[Check] PASS inspection availability and outcome
+[Park] Lookup 020: Tide Theatre
+[Check] PASS Tide Theatre configuration
+[Check] PASS operator Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Tide Theatre] Waiting (FIFO) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)]
+[Tide Theatre] History (service order) [Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON), Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON), Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)]
+[Check] PASS FIFO details and count=1
+[Tide Theatre] Served seats=3
+[Check] PASS history details and count=3
+[Check] PASS restored served total
+
+[Part 8] Concurrent operation
+[Tally] +0 seats, total=0
+[Park] Registered 010 Harbour Wheel
+[Tally] +0 seats, total=0
+[Park] Registered 020 Tide Theatre
+[Harbour Wheel] Operator assigned: Staff(id=001, name=Ellis Morgan, age=32, position=Operator)
+[Tide Theatre] Operator assigned: Staff(id=002, name=Casey Reed, age=28, position=Stage manager, theatre)
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=1
+[Harbour Wheel] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=2
+[Harbour Wheel] Completed cycle 1, seats=2
+[Harbour Wheel] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Joined line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=3
+[Tide Theatre] Left head of line: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=103, name=Sam Lee, age=12, ticket=SEASON)
+[Tally] +1 seats, total=4
+[Tide Theatre] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tide Theatre] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=5
+[Tide Theatre] Completed cycle 1, seats=3
+[Tide Theatre] Joined line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[pool-1-thread-1] Starting Harbour Wheel
+[Harbour Wheel] Left head of line: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Harbour Wheel] Seat recorded: Visitor(id=102, name=Sam Lee, age=31, ticket=DAY)
+[Tally] +1 seats, total=6
+[Harbour Wheel] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Harbour Wheel] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=7
+[Harbour Wheel] Completed cycle 2, seats=2
+[pool-1-thread-2] Starting Tide Theatre
+[Tide Theatre] Left head of line: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tide Theatre] Seat recorded: Visitor(id=101, name=Ada Marsh, age=22, ticket=SEASON)
+[Tally] +1 seats, total=8
+[Tide Theatre] Completed cycle 2, seats=1
+[Harbour Wheel] Cycle refused: empty queue
+[pool-1-thread-1] Finished Harbour Wheel
+[Tide Theatre] Completed cycle 3, seats=0
+[pool-1-thread-2] Finished Tide Theatre
+[Harbour Wheel] Served seats=4
+[Tide Theatre] Served seats=4
+[Pool] All finished. Initial=5, final=8
+[Check] PASS eight seats match histories
+[Trial] Left read 0
+[Trial] Right read 0
+[Tally] +1 seats, total=1
+[Tally] +1 seats, total=2
+[Trial] Left wrote 1
+[Trial] Right wrote 1
+[Trial] Expected=2, unsafe=1, synchronized=2
+[Check] PASS controlled lost update
+[Demo] Eight parts finished.
